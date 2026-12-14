@@ -1,0 +1,120 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Editable relationship schematic model",
+  "description": "Entity/relationship extraction model consumed by scripts/schematic.py and scripts/chart.py. Every entity and relationship carries provenance (source).",
+  "type": "object",
+  "required": ["schema", "task_type", "title", "entities", "relationships"],
+  "properties": {
+    "schema": {"const": "editable-relationship-schematic/1.0"},
+    "task_type": {"enum": ["schematic", "chart"]},
+    "title": {"type": "string"},
+    "canvas": {
+      "type": "object",
+      "properties": {
+        "width_mm": {"type": "number", "description": "target print width in mm, default 170 (a Nature single column is 89 mm)"},
+        "orientation": {"enum": ["portrait", "landscape"]}
+      }
+    },
+    "font": {
+      "type": "object",
+      "properties": {
+        "family": {"type": "string", "default": "Arial"},
+        "base_pt": {"type": "number", "default": 8},
+        "min_pt": {"type": "number", "default": 6}
+      }
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "column_gap_mm": {"type": "number", "default": 14},
+        "row_gap_mm": {"type": "number", "default": 7}
+      }
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": {"type": "string", "description": "stable id, e.g. e1, must not change across edits"},
+          "label": {"type": "string"},
+          "type": {"enum": ["protein", "gene", "compound", "cell", "process", "complex", "compartment", "measurement", "group", "other"]},
+          "group": {"type": "string", "description": "parallel co-membership group id; entities sharing a group get one boundary"},
+          "parent": {"type": "string", "description": "containment: id of the entity that contains this one"},
+          "role": {"type": "string"},
+          "value": {"description": "numeric value, e.g. concentration or time point"},
+          "units": {"type": "string", "description": "exact unit string from the source, e.g. uM, h, mg/mL"},
+          "proportion": {"type": "number", "description": "relative size hint, 0.3..4, default 1"},
+          "color": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+          "shape": {"enum": ["rect", "rounded_rect", "ellipse", "circle", "hexagon", "diamond", "process_box"]},
+          "source": {"type": "array", "items": {"type": "string"}, "description": "provenance: file/table/section plus quoted evidence"}
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "from", "to", "kind"],
+        "properties": {
+          "id": {"type": "string"},
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "kind": {"enum": ["containment", "parallel", "temporal", "upstream_downstream", "causal"]},
+          "effect": {"type": "string", "description": "activation|inhibition|phosphorylation|binding|conversion|leads_to|repression|none"},
+          "directed": {"type": "boolean", "default": true},
+          "label": {"type": "string", "description": "short edge label, e.g. activates"},
+          "reversible": {"type": "boolean", "default": false},
+          "source": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "subfigures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string", "description": "panel letter A/B/C"},
+          "title": {"type": "string"},
+          "entity_ids": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "legend": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "symbol": {"enum": ["arrow", "bar", "box", "circle", "line"]},
+          "color": {"type": "string"},
+          "maps_to": {"type": "string", "description": "effect=inhibition | type=protein | series=s1"}
+        }
+      }
+    },
+    "chart": {
+      "type": "object",
+      "properties": {
+        "kind": {"enum": ["bar", "line"]},
+        "x_axis": {"type": "object", "properties": {"label": {"type": "string"}, "unit": {"type": "string"}, "categories": {"type": "array", "items": {"type": "string"}}}},
+        "y_axis": {"type": "object", "properties": {"label": {"type": "string"}, "unit": {"type": "string"}}},
+        "series": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "label": {"type": "string"},
+              "values": {"type": "array", "items": {"type": "number"}},
+              "units": {"type": "string"},
+              "color": {"type": "string"},
+              "source": {"type": "array", "items": {"type": "string"}}
+            }
+          }
+        }
+      }
+    }
+  }
+}

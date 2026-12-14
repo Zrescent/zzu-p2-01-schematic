@@ -1,0 +1,6 @@
+{
+  "edits": [
+    {"op": "relabel", "target": "entity:erk", "new_label": "ERK1/2"},
+    {"op": "set_effect", "target": "relation:r4", "new_effect": "activation", "new_label": "activates"}
+  ]
+}

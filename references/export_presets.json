@@ -1,0 +1,12 @@
+{
+  "description": "Journal/export presets used by the Skill. Values are target parameters for PNG/PDF export and readability checks. Read-only reference data.",
+  "presets": {
+    "nature_single_column": {"width_mm": 89, "min_font_pt": 6, "dpi": 300, "color_space": "RGB", "pdf_font_embed": true},
+    "nature_double_column": {"width_mm": 183, "min_font_pt": 6, "dpi": 300, "color_space": "RGB", "pdf_font_embed": true},
+    "science": {"width_mm": 175, "min_font_pt": 6, "dpi": 300, "color_space": "RGB", "pdf_font_embed": true},
+    "generic_a4": {"width_mm": 170, "min_font_pt": 6, "dpi": 300, "color_space": "RGB", "pdf_font_embed": true},
+    "screen_preview": {"width_mm": 170, "min_font_pt": 8, "dpi": 150, "color_space": "RGB", "pdf_font_embed": false}
+  },
+  "arrow_head_length_mm": 2.0,
+  "inhibition_bar_half_width_mm": 1.4
+}

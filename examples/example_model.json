@@ -1,0 +1,32 @@
+{
+  "schema": "editable-relationship-schematic/1.0",
+  "task_type": "schematic",
+  "title": "synthetic signaling pathway (illustrative example, not real data)",
+  "canvas": {"width_mm": 170},
+  "entities": [
+    {"id": "rec", "label": "Receptor", "type": "complex", "source": ["synthetic: example only"]},
+    {"id": "egfr", "label": "EGFR", "type": "protein", "parent": "rec", "group": "rtk", "source": ["synthetic: example only"]},
+    {"id": "cmet", "label": "c-MET", "type": "protein", "parent": "rec", "group": "rtk", "source": ["synthetic: example only"]},
+    {"id": "mek", "label": "MEK", "type": "protein", "source": ["synthetic: example only"]},
+    {"id": "erk", "label": "ERK", "type": "protein", "source": ["synthetic: example only"]},
+    {"id": "tf", "label": "Transcription complex", "type": "complex", "source": ["synthetic: example only"]},
+    {"id": "fos", "label": "c-FOS", "type": "protein", "parent": "tf", "group": "tf_members", "source": ["synthetic: example only"]},
+    {"id": "jun", "label": "c-JUN", "type": "protein", "parent": "tf", "group": "tf_members", "source": ["synthetic: example only"]},
+    {"id": "apop", "label": "Apoptosis", "type": "process", "source": ["synthetic: example only"]}
+  ],
+  "relationships": [
+    {"id": "r1", "from": "rec", "to": "mek", "kind": "upstream_downstream", "effect": "leads_to", "label": "signals", "source": ["synthetic: example only"]},
+    {"id": "r2", "from": "mek", "to": "erk", "kind": "upstream_downstream", "effect": "phosphorylation", "label": "phosphorylates", "source": ["synthetic: example only"]},
+    {"id": "r3", "from": "erk", "to": "tf", "kind": "causal", "effect": "activation", "label": "activates", "source": ["synthetic: example only"]},
+    {"id": "r4", "from": "erk", "to": "apop", "kind": "causal", "effect": "inhibition", "label": "inhibits", "source": ["synthetic: example only"]},
+    {"id": "r5", "from": "rec", "to": "egfr", "kind": "containment", "source": ["synthetic: example only"]},
+    {"id": "r6", "from": "rec", "to": "cmet", "kind": "containment", "source": ["synthetic: example only"]},
+    {"id": "r7", "from": "egfr", "to": "cmet", "kind": "parallel", "source": ["synthetic: example only"]},
+    {"id": "r8", "from": "tf", "to": "fos", "kind": "containment", "source": ["synthetic: example only"]},
+    {"id": "r9", "from": "tf", "to": "jun", "kind": "containment", "source": ["synthetic: example only"]},
+    {"id": "r10", "from": "fos", "to": "jun", "kind": "parallel", "source": ["synthetic: example only"]}
+  ],
+  "subfigures": [
+    {"id": "panel_a", "label": "A", "title": "pathway", "entity_ids": ["rec", "egfr", "cmet", "mek", "erk", "tf", "fos", "jun", "apop"]}
+  ]
+}
